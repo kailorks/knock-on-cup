@@ -4,8 +4,8 @@ import { HALF_ROAD, SHORTCUT_HALF, SLAB_LONG, SLAB_REACH } from '../tracks/road-
 import { besideTheLine } from '../tracks/measure-the-line.js';
 import { heightAt } from '../worlds/rolling-ground.js';
 import { slabLean, tileLean } from '../rules/the-run-falls-ahead.js';
-import { dominoTile } from '../figures/domino-tile.js';
-import { cone, weld } from '../figures/build-from-parts.js';
+import { blankTile, dominoTile } from '../figures/domino-tile.js';
+import { cone, inkHull, weld } from '../figures/build-from-parts.js';
 import { inkedCrowd, inkedMesh, INK } from '../view/toon-paint.js';
 import { ribbon } from './ribbon-along-the-line.js';
 
@@ -18,9 +18,9 @@ function hatch(colour) {
 
 export function dominoRunsThatFall(track, cuts, runs) {
   const group = new THREE.Group(), m = new THREE.Object3D(); m.rotation.order = 'YXZ';
-  const red = hatch('#e8322e');
+  const red = hatch('#e8322e'), hull = inkHull(blankTile(0.36), 0.035);
   const drawn = runs.map((run, k) => {
-    const crowd = inkedCrowd(dominoTile(...faces[k % 4], { thick: 0.36 }), run.tiles.length, 0.035), spots = run.tiles.map((t) => ({ ...besideTheLine(track.line, t.s, t.side), ...t })); group.add(crowd.group);
+    const crowd = inkedCrowd(dominoTile(...faces[k % 4], { thick: 0.36, light: true }), run.tiles.length, 0.035, undefined, { inOnePlace: true, hull }), spots = run.tiles.map((t) => ({ ...besideTheLine(track.line, t.s, t.side), ...t })); group.add(crowd.group);
     const slab = inkedMesh(run.opens ? dominoTile(6, 6, { thick: 0.14 }) : dominoTile(6, 6, { thick: 0.17, body: '#e8322e', ink: '#ffffff' }), 0.02), hold = new THREE.Group(); hold.rotation.order = 'YXZ'; hold.add(slab); group.add(hold);
     let patch = null;
     if (run.opens) {

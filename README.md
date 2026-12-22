@@ -10,7 +10,7 @@ A kart racer in a games cupboard. Twelve board-game pieces race round eight worl
 
 The leader cannot tip a run. Only a chaser can. There is no rubber band, because the comeback is a corner taken well.
 
-![A run falling on the leader, last lap](screenshots/1-the-slab-lands-on-the-leader.jpg)
+![You tipped the run from fifth. The slab is 0.3 seconds from the leader](screenshots/1-the-slab-lands-on-the-leader.jpg)
 
 ## Play
 
@@ -36,6 +36,7 @@ node serve.ts      # then open http://localhost:8080 in desktop Chrome
 - 8 items: marble, spinning top, loaded dice, jacks, tile wall, crown, tiddlywink and sand timer. The further back you are, the better the draw.
 - A drift fills pips on a domino, up to six. Each pip is 0.27 seconds of boost.
 - One hit is one spin. After it nothing can touch you for two seconds.
+- Before each start the camera looks the whole grid in the face. Pawns bank up at the corners and hop as the pack comes through.
 - A single race, a three-round cup for each world, and a time trial with your ghost and three medals a layout.
 
 ## Where things are
@@ -58,7 +59,8 @@ node serve.ts      # then open http://localhost:8080 in desktop Chrome
 ```sh
 node tools/inspect-every-circuit.mjs        # every layout: bends, runs, shortcuts, clear edges
 node tools/race-every-layout.mjs 0 16       # twelve rivals race sixteen layouts to the flag
-node tools/play-with-real-keys.mjs race     # drives a race in Chrome through the keyboard
+node tools/play-with-real-keys.mjs race     # drives a race in Chrome through the keyboard (or: time, cup)
+node tools/try-the-mouse.mjs                # throttle, steering, drift and pause with the mouse
 node tools/photograph.mjs                   # takes the four screenshots again
 ```
 

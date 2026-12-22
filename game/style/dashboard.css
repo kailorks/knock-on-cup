@@ -26,3 +26,4 @@
 #speed { width: 140px; background: var(--ink); color: #fff; border-radius: 17px; text-align: center; padding-top: 9px; } #speed b { display: block; font-size: 72px; font-weight: 900; line-height: .8; } #speed span { font-size: 19px; font-weight: 700; } #speed i { display: block; height: 14px; margin: 3px 12px 0; border-radius: 7px; background: #41465f; overflow: hidden; } #speed u { display: block; height: 100%; background: #59d0ff; }
 #speed.boost { background: #ff7a1a; } #speed.boost u { background: #fff2a8; }
 #foot-line { position: absolute; left: 0; right: 0; bottom: 0; height: 24px; background: var(--ink); color: #fff; text-align: center; font-size: 18px; font-weight: 700; line-height: 23px; letter-spacing: .3px; white-space: nowrap; }
+#board .away { visibility: hidden; }

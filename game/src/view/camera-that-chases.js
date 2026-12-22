@@ -3,12 +3,16 @@ import * as THREE from '../../vendor/three.module.min.js';
 import { heightAt } from '../worlds/rolling-ground.js';
 import { toward, turnBetween } from '../kit/small-sums.js';
 
+/** The picture is drawn a little high, so the dashboard never covers your own wheels. */
+const LIFT = 0.085;
 export const HOME = { swing: 2.9, back: 13, high: 4.2, far: 3, side: -3.4, lookHigh: 3.4, wide: 62 };
 
 export function cameraThatChases(width, height) {
   const camera = new THREE.PerspectiveCamera(62, width / height, 0.4, 2600), eye = { course: null, back: 10.2, shake: 0, wide: 62 }, look = new THREE.Vector3();
   return {
     camera, eye,
+    /** `lift` slides the whole picture up by that much of its height. */
+    frame(lift = LIFT) { camera.setViewOffset(innerWidth, innerHeight, 0, innerHeight * lift, innerWidth, innerHeight); },
     jolt(how) { eye.shake = Math.max(eye.shake, how); },
     follow(kart, dt, behind = false, stage = {}) {
       if (eye.course === null) eye.course = kart.course;

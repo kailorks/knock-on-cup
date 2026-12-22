@@ -5,6 +5,7 @@ const spot = new THREE.Object3D(), tint = new THREE.Color();
 export const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
 export const ball = (r, across = 14, down = 10) => new THREE.SphereGeometry(r, across, down);
 export const drum = (top, bottom, h, sides = 16) => new THREE.CylinderGeometry(top, bottom, h, sides);
+export const disc = (r, sides = 12) => new THREE.CircleGeometry(r, sides);
 export const cone = (r, h, sides = 14) => new THREE.ConeGeometry(r, h, sides);
 export const ring = (r, thick, round = 18) => new THREE.TorusGeometry(r, thick, 8, round);
 export const lathe = (profile, sides = 18) => new THREE.LatheGeometry(profile.map(([x, y]) => new THREE.Vector2(x, y)), sides);

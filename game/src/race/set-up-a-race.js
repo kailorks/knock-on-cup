@@ -6,7 +6,7 @@ import { seededDice } from '../kit/seeded-dice.js';
 import { LIGHTS_SECONDS } from '../rules/start-lights-launch.js';
 import { lineUpOnTheGrid } from './line-up-on-the-grid.js';
 
-export const PACES = { gentle: { pace: 0.945, boldness: 0.5 }, keen: { pace: 0.975, boldness: 1 }, fierce: { pace: 1.0, boldness: 1.5 } };
+export const PACES = { gentle: { pace: 0.915, boldness: 0.5 }, keen: { pace: 0.975, boldness: 1 }, fierce: { pace: 1.0, boldness: 1.5 } };
 
 function gateOf(track, cut) {
   for (let i = 6; i < cut.line.n; i++) if (Math.abs(whereOnTheLine(track.line, cut.line.x[i], cut.line.z[i]).side) > HALF_ROAD + VERGE + 1.2) return i * cut.line.step;

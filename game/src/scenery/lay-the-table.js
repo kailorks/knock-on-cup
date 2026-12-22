@@ -7,14 +7,18 @@ import { skyOverTheTable, stackedGameBoxes } from './sky-over-the-table.js';
 import { scatterBigPieces } from './scatter-big-pieces.js';
 import { startAndFinishArch } from './start-and-finish-arch.js';
 import { pawnsInTheStand } from './pawns-in-the-stand.js';
+import { clearGround } from './clear-ground.js';
+import { crowdsAtTheCorners } from './crowds-at-the-corners.js';
+import { flagsBetweenPencils } from './flags-between-pencils.js';
+import { tuftsOnTheBoard } from './tufts-on-the-board.js';
 import { dominoRunsThatFall } from './domino-runs-that-fall.js';
 import { apexTilesToClip } from './apex-tiles-to-clip.js';
 import { wallOfTilesAcrossTheLane } from './wall-of-tiles-across-the-lane.js';
 import { boxesAndThings } from './boxes-and-things.js';
 
 export function layTheTable(race, world) {
-  const table = new THREE.Group(), { track } = race, sky = skyOverTheTable(world);
-  const arch = startAndFinishArch(track, world), crowd = pawnsInTheStand(track, world), runs = dominoRunsThatFall(track, race.shortcuts, race.runs), apex = apexTilesToClip(track, race.apexTiles), wall = wallOfTilesAcrossTheLane(race.shortcuts, world), boxes = boxesAndThings(track, race.boxes);
-  table.add(sky, stackedGameBoxes(world), patternedGround(world, 460), roadWithClearEdges(track, world), fenceOfBlocks(track, world), scatterBigPieces(track, world), arch.group, crowd.group, runs.group, apex.group, wall.group, boxes.group);
-  return { table, sky, arch, crowd, runs, apex, wall, boxes };
+  const table = new THREE.Group(), { track } = race, sky = skyOverTheTable(world), isClear = clearGround(track);
+  const arch = startAndFinishArch(track, world), crowd = pawnsInTheStand(track, world), corners = crowdsAtTheCorners(track, world, isClear), runs = dominoRunsThatFall(track, race.shortcuts, race.runs), apex = apexTilesToClip(track, race.apexTiles), wall = wallOfTilesAcrossTheLane(race.shortcuts, world), boxes = boxesAndThings(track, race.boxes);
+  table.add(sky, stackedGameBoxes(world), patternedGround(world, 460), roadWithClearEdges(track, world), fenceOfBlocks(track, world), scatterBigPieces(track, world, isClear, corners.stands), flagsBetweenPencils(track, world, isClear), tuftsOnTheBoard(track, world, isClear, [...corners.stands, ...crowd.seats]), corners.group, arch.group, crowd.group, runs.group, apex.group, wall.group, boxes.group);
+  return { table, sky, arch, crowd, corners, runs, apex, wall, boxes };
 }

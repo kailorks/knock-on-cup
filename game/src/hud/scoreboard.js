@@ -46,7 +46,8 @@ export function scoreboard(root) {
       const pips = Math.floor(me.pips); set('pips', `${pips}${Boolean(me.drift)}${me.boost > 0}`, () => { $('drift-tile').firstChild.innerHTML = pipGauge(pips, pipColour(pips)); $('drift-tile').className = `tile ${me.drift ? 'on' : ''}`; $('drift-tile').lastChild.textContent = me.drift ? (pips ? `DRIFT +${(Math.min(MOST_PIPS, pips) * SECONDS_A_PIP).toFixed(1)} S` : 'DRIFTING') : 'DRIFT PIPS'; });
       set('speed', Math.round(Math.abs(me.speed) * 3.6), (v) => { $('speed').firstChild.textContent = v; }); $('speed').querySelector('u').style.width = `${me.boost > 0 ? Math.min(100, (me.boost / Math.max(me.boostFull, 0.1)) * 100) : (me.tow / 1.25) * 100}%`; set('why', me.boost > 0 ? me.boostWhy : me.tow > 0.15 ? 'IN THE TOW' : 'KM/H', (v) => { $('speed').children[1].textContent = v; $('speed').className = me.boost > 0 ? 'boost' : ''; });
       if (!alone) { set('order', runningOrder(race), (v) => { $('running-order').innerHTML = v; }); set('spread', race.clock < 0 ? '12 KARTS ON THE GRID' : `12 KARTS IN ${spread(race).toFixed(1)} S`, (v) => { $('field-spread').textContent = v; }); }
-      $('running-order').hidden = $('field-spread').hidden = alone || me.finished; // the finish card has the whole order
+      $('running-order').hidden = $('field-spread').hidden = alone || me.finished; // the finish card has the whole order,
+      for (const id of ['map-card', 'item-tile', 'drift-tile', 'speed']) $(id).classList.toggle('away', me.finished); // and stands where these were
       set('map', race.track.circuit.name, (v) => { $('map-name').textContent = v.toUpperCase(); }); map(race, found);
       set('world', race.track.backwards ? 'BACKWARDS' : 'FORWARDS', (v) => { $('map-world').textContent = v; });
       calls.hear(race);

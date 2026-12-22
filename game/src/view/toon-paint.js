@@ -14,9 +14,10 @@ export function inkedMesh(solid, ink = 0.05, paint = colouredToon) {
   body.castShadow = true; body.receiveShadow = true; group.add(body, line); group.body = body;
   return group;
 }
-export function inkedCrowd(solid, count, ink = 0.05, paint = colouredToon) {
-  const body = new THREE.InstancedMesh(solid, paint, count), line = new THREE.InstancedMesh(inkHull(solid, ink), inkPaint, count), group = new THREE.Group();
-  body.castShadow = true; body.receiveShadow = true; body.frustumCulled = line.frustumCulled = false;
+/** Many of one shape. Give `inOnePlace` when they stand together, and they are skipped whenever that place is out of the picture. */
+export function inkedCrowd(solid, count, ink = 0.05, paint = colouredToon, { inOnePlace = false, hull = inkHull(solid, ink) } = {}) {
+  const body = new THREE.InstancedMesh(solid, paint, count), line = new THREE.InstancedMesh(hull, inkPaint, count), group = new THREE.Group();
+  body.castShadow = true; body.receiveShadow = true; body.frustumCulled = line.frustumCulled = inOnePlace;
   group.add(body, line);
   return { group, body, line, put(i, matrix) { body.setMatrixAt(i, matrix); line.setMatrixAt(i, matrix); }, paint(i, colour) { body.setColorAt(i, colour); }, done() { body.instanceMatrix.needsUpdate = line.instanceMatrix.needsUpdate = true; if (body.instanceColor) body.instanceColor.needsUpdate = true; } };
 }
