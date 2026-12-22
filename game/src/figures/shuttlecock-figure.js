@@ -1,0 +1,2 @@
+import { ball, box, lathe } from './build-from-parts.js'; import { eyes } from './eyes.js';
+export const shuttlecockFigure = (r) => [[ball(0.38, 16, 12), r.colour, 0, 0.4, 0], [lathe([[0.36, 0.5], [0.4, 0.6], [0.34, 0.68]]), '#e8322e'], ...Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * Math.PI * 2; return [box(0.24, 1.1, 0.05), r.trim, Math.sin(a) * 0.46, 1.12, Math.cos(a) * 0.46, 0.34 * Math.cos(a), a * 0 + 0, -0.34 * Math.sin(a), 1]; }), ...eyes(0.46, 0.33, 0.15, 0.11)];

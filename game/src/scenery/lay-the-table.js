@@ -1,0 +1,20 @@
+// Builds one whole circuit to look at.
+import * as THREE from '../../vendor/three.module.min.js';
+import { patternedGround } from './patterned-ground.js';
+import { roadWithClearEdges } from './road-with-clear-edges.js';
+import { fenceOfBlocks } from './fence-of-blocks.js';
+import { skyOverTheTable, stackedGameBoxes } from './sky-over-the-table.js';
+import { scatterBigPieces } from './scatter-big-pieces.js';
+import { startAndFinishArch } from './start-and-finish-arch.js';
+import { pawnsInTheStand } from './pawns-in-the-stand.js';
+import { dominoRunsThatFall } from './domino-runs-that-fall.js';
+import { apexTilesToClip } from './apex-tiles-to-clip.js';
+import { wallOfTilesAcrossTheLane } from './wall-of-tiles-across-the-lane.js';
+import { boxesAndThings } from './boxes-and-things.js';
+
+export function layTheTable(race, world) {
+  const table = new THREE.Group(), { track } = race, sky = skyOverTheTable(world);
+  const arch = startAndFinishArch(track, world), crowd = pawnsInTheStand(track, world), runs = dominoRunsThatFall(track, race.shortcuts, race.runs), apex = apexTilesToClip(track, race.apexTiles), wall = wallOfTilesAcrossTheLane(race.shortcuts, world), boxes = boxesAndThings(track, race.boxes);
+  table.add(sky, stackedGameBoxes(world), patternedGround(world, 460), roadWithClearEdges(track, world), fenceOfBlocks(track, world), scatterBigPieces(track, world), arch.group, crowd.group, runs.group, apex.group, wall.group, boxes.group);
+  return { table, sky, arch, crowd, runs, apex, wall, boxes };
+}

@@ -1,0 +1,2 @@
+import { lathe, box, drum } from './build-from-parts.js'; import { eyes } from './eyes.js';
+export const rookFigure = (r) => [[lathe([[0, 0], [0.55, 0], [0.55, 0.16], [0.4, 0.28], [0.36, 1.0], [0.5, 1.1], [0.5, 1.36], [0, 1.36]]), r.colour], [drum(0.42, 0.42, 0.1), r.trim, 0, 0.5, 0], ...[0, 1, 2, 3, 4, 5].map((i) => { const a = (i / 6) * Math.PI * 2; return [box(0.26, 0.26, 0.18), r.colour, Math.sin(a) * 0.41, 1.46, Math.cos(a) * 0.41, 0, a]; }), ...eyes(0.84, 0.37)];

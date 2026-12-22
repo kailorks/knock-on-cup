@@ -1,0 +1,2 @@
+import { lathe, ball, drum } from './build-from-parts.js'; import { eyes } from './eyes.js';
+export const spinningTopFigure = (r) => [[lathe([[0, 0], [0.08, 0.02], [0.2, 0.24], [0.62, 0.66]]), r.trim], [lathe([[0.62, 0.66], [0.66, 0.76], [0.6, 0.88]]), '#e8322e'], [lathe([[0.6, 0.88], [0.3, 1.12], [0.12, 1.2]]), r.colour], [drum(0.09, 0.09, 0.4), r.trim, 0, 1.36, 0], [ball(0.15), '#e8322e', 0, 1.6, 0], ...eyes(0.98, 0.46, 0.17, 0.13)];

@@ -1,0 +1,65 @@
+# Knock-On Cup
+
+[![make.fun: best-kart-racer-game-20261222-1600](https://make.fun/badge/best-kart-racer-game-20261222-1600.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600)
+[![rank](https://make.fun/badge/best-kart-racer-game-20261222-1600/kailorks/knock-on-cup/rank.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600/leaderboard)
+[![reward](https://make.fun/badge/best-kart-racer-game-20261222-1600/kailorks/knock-on-cup/reward.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600)
+
+**Clip the gold tile at the apex. The run falls ahead of you, and its last slab lands on the leaders.**
+
+A kart racer in a games cupboard. Twelve board-game pieces race round eight worlds built of chessmen, cards, marbles, jigsaw pieces and dice. Along the inside of the best corners stand runs of dominoes. Drive the tight line, clip the gold tile, and the run goes down beside the road faster than any kart. The last tile is a red slab. It falls across the road, flattens whoever is under it, and lies there as a ramp for everyone behind.
+
+The leader cannot tip a run. Only a chaser can. There is no rubber band, because the comeback is a corner taken well.
+
+![A run falling on the leader, last lap](screenshots/1-the-slab-lands-on-the-leader.jpg)
+
+## Play
+
+```sh
+node serve.ts      # then open http://localhost:8080 in desktop Chrome
+```
+
+| Keys | Mouse | Does |
+| --- | --- | --- |
+| Up or W | left button | throttle |
+| Left, Right or A, D | move | steer |
+| Down or S | | brake, then reverse |
+| Space or Shift, held | right button | drift |
+| E or Enter | wheel | use the item |
+| Q | | look back |
+| P, R, M | | pause, restart, sound |
+
+## What is in it
+
+- 24 circuits, each both ways round: 48 layouts, 281 named corners, 192 domino runs.
+- 96 shortcuts. One on each layout is hidden behind a wall of standing tiles, and costs you half your speed unless you arrive with a boost. The other crosses a ditch, and is open only while a run's slab is down as its bridge.
+- 12 racers with their own top speed, grip and weight.
+- 8 items: marble, spinning top, loaded dice, jacks, tile wall, crown, tiddlywink and sand timer. The further back you are, the better the draw.
+- A drift fills pips on a domino, up to six. Each pip is 0.27 seconds of boost.
+- One hit is one spin. After it nothing can touch you for two seconds.
+- A single race, a three-round cup for each world, and a time trial with your ghost and three medals a layout.
+
+## Where things are
+
+`game/src/` has one folder for each part of the game, and one file for each rule.
+
+| Folder | Holds |
+| --- | --- |
+| `rules/` | what makes it this game: apex tiles, falling runs, slabs, drift pips, one spin, slipstream, laps |
+| `items/` | one file for each of the eight items |
+| `tracks/` | the circuits as drawn points, and what turns them into roads, racing lines, corners, runs and shortcuts |
+| `rivals/` | how the other eleven steer, choose a lane, throw and find shortcuts, with the same controls as you |
+| `race/` | grid, steps, cups |
+| `worlds/`, `scenery/`, `figures/` | the look: palettes, giant pieces, and the models, all made in code |
+| `view/`, `hud/`, `menus/` | camera, dashboard, cupboard |
+| `sound/` | every noise and the tune, made with Web Audio |
+
+## Check it
+
+```sh
+node tools/inspect-every-circuit.mjs        # every layout: bends, runs, shortcuts, clear edges
+node tools/race-every-layout.mjs 0 16       # twelve rivals race sixteen layouts to the flag
+node tools/play-with-real-keys.mjs race     # drives a race in Chrome through the keyboard
+node tools/photograph.mjs                   # takes the four screenshots again
+```
+
+The screenshots are real races, replayed from a seed to one moment. Three.js (MIT), Passion One and Barlow Condensed (OFL) are vendored under `game/vendor/`. Everything else was written for this game. MIT.

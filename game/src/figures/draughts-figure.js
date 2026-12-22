@@ -1,0 +1,2 @@
+import { drum, lathe, cone } from './build-from-parts.js'; import { eyes } from './eyes.js';
+export const draughtsFigure = (r) => [...[0, 1, 2].map((i) => [lathe([[0, 0], [0.6, 0], [0.64, 0.08], [0.64, 0.26], [0.6, 0.34], [0, 0.34]], 22), i === 1 ? r.trim : r.colour, 0, i * 0.36, 0]), [drum(0.36, 0.36, 0.05, 20), r.trim, 0, 1.08, 0], ...[0, 1, 2, 3, 4].map((i) => { const a = (i / 5) * Math.PI * 2; return [cone(0.1, 0.32, 8), '#ffcf1a', Math.sin(a) * 0.26, 1.22, Math.cos(a) * 0.26]; }), ...eyes(0.9, 0.62, 0.2, 0.13)];
