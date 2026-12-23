@@ -34,7 +34,7 @@ export function openTheStage(canvas) {
     build(race) {
       this.clear();
       const world = worldCalled(race.track.circuit.world), scene = new THREE.Scene(), light = sunAndShade(world), puffs = sparksAndSmoke(), marks = tyreMarks(), table = layTheTable(race, world), karts = kartsOnTheRoad(race.karts, puffs, marks);
-      scene.fog = new THREE.Fog(world.fog, 210, 1150); scene.add(light.group, table.table, karts.group, puffs.group, marks.group); chase.eye.course = null;
+      scene.fog = new THREE.Fog(world.fog, 260, 1500); scene.add(light.group, table.table, karts.group, puffs.group, marks.group); chase.eye.course = null;
       scene.environment = windowLight(renderer, world);
       light.cheapen(smooth.step); set = { race, world, scene, light, puffs, marks, table, karts };
     },

@@ -10,7 +10,7 @@ A kart racer in a games cupboard. Twelve board-game pieces race round eight worl
 
 The leader cannot tip a run. Only a chaser can. There is no rubber band, because the comeback is a corner taken well.
 
-![You tipped the run from second. The slab is 0.4 seconds from the leader, who has turned round to look](screenshots/1-the-slab-lands-on-the-leader.jpg)
+![You tipped the run from second. The slab is 0.3 seconds from the leader](screenshots/1-the-slab-lands-on-the-leader.jpg)
 
 ## Play
 

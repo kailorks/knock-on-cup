@@ -20,7 +20,7 @@ export function dominoRunsThatFall(track, cuts, runs) {
   const group = new THREE.Group(), m = new THREE.Object3D(); m.rotation.order = 'YXZ';
   const red = hatch('#e8322e');
   const drawn = runs.map((run, k) => {
-    const crowd = solidCrowd(dominoTile(...faces[k % 4], { thick: 0.36, light: true }), run.tiles.length, 0.035, undefined, { inOnePlace: true }), spots = run.tiles.map((t) => ({ ...besideTheLine(track.line, t.s, t.side), ...t })); group.add(crowd.group);
+    const crowd = solidCrowd(dominoTile(...faces[k % 4], { thick: 0.36, light: true, body: '#ffffff' }), run.tiles.length, 0.09, undefined, { inOnePlace: true }), spots = run.tiles.map((t) => ({ ...besideTheLine(track.line, t.s, t.side), ...t })); group.add(crowd.group);
     const slab = solidMesh(run.opens ? dominoTile(6, 6, { thick: 0.14 }) : dominoTile(6, 6, { thick: 0.17, body: '#e3221f', ink: '#fff6e2', edges: 6 }), 0.02), hold = new THREE.Group(); hold.rotation.order = 'YXZ'; hold.add(slab); group.add(hold);
     let patch = null;
     if (run.opens) {

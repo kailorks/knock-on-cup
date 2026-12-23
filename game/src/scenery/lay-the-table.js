@@ -4,7 +4,7 @@ import { patternedGround } from './patterned-ground.js';
 import { roadWithClearEdges } from './road-with-clear-edges.js';
 import { kerbsOfPaintedBlocks } from './kerbs-of-painted-blocks.js';
 import { rulersDownBothSides } from './rulers-down-both-sides.js';
-import { theRoomBeyond } from './the-room-beyond.js';
+import { skyOverTheTable } from './sky-over-the-table.js';
 import { thingsAtTheEdgeOfTheTable } from './things-at-the-edge-of-the-table.js';
 import { scatterBigPieces } from './scatter-big-pieces.js';
 import { startAndFinishArch } from './start-and-finish-arch.js';
@@ -21,7 +21,7 @@ import { signsAtTheShortcuts } from './signs-at-the-shortcuts.js';
 import { boxesAndThings } from './boxes-and-things.js';
 
 export function layTheTable(race, world) {
-  const table = new THREE.Group(), { track } = race, sky = theRoomBeyond(world), isClear = clearGround(track);
+  const table = new THREE.Group(), { track } = race, sky = skyOverTheTable(world), isClear = clearGround(track);
   const arch = startAndFinishArch(track, world), crowd = pawnsInTheStand(track, world), corners = crowdsAtTheCorners(track, world, isClear), runs = dominoRunsThatFall(track, race.shortcuts, race.runs), apex = apexTilesToClip(track, race.apexTiles), wall = wallOfTilesAcrossTheLane(race.shortcuts, world), boxes = boxesAndThings(track, race.boxes), pips = pipsPrintedOnTheRoad(track, race.linePips), signs = signsAtTheShortcuts(track, race.shortcuts);
   table.add(sky, thingsAtTheEdgeOfTheTable(world), patternedGround(world, 460), roadWithClearEdges(track, world), kerbsOfPaintedBlocks(track, world), rulersDownBothSides(track, world), scatterBigPieces(track, world, isClear, corners.stands), flagsBetweenPencils(track, world, isClear), tuftsOnTheBoard(track, world, isClear, [...corners.stands, ...crowd.seats]), corners.group, arch.group, crowd.group, runs.group, apex.group, wall.group, boxes.group, pips.group, signs.group);
   return { table, sky, arch, crowd, corners, runs, apex, wall, boxes, pips, signs };
