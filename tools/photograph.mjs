@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { openChrome, sleep } from './headless-chrome.mjs';
 
 const args = process.argv.slice(2), list = args.length ? args.flatMap((a, i) => (i % 2 ? [] : [{ query: a, file: args[i + 1] }])) : JSON.parse(readFileSync('shots.json', 'utf8')).map((s) => ({ query: s.query, file: `screenshots/${s.name}` }));
-const chrome = await openChrome();
+const chrome = await openChrome({ most: 60 + list.length * 45 });
 for (const { query, file } of list) {
   await chrome.go(query); await sleep(200);
   if (!(await chrome.until("document.body?.dataset.ready === 'yes'", 40))) { console.log(file, 'never got ready\n', chrome.problems.join('\n').slice(0, 2500)); process.exitCode = 1; break; }
