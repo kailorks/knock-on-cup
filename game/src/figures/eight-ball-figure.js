@@ -1,2 +1,2 @@
-import { ball, drum, ring } from './build-from-parts.js'; import { eyes } from './eyes.js';
-export const eightBallFigure = (r) => [[ball(0.64, 22, 16), r.colour, 0, 0.72, 0], [drum(0.34, 0.34, 0.04, 20), r.trim, 0, 0.86, -0.61, Math.PI / 2 - 0.2], [ring(0.09, 0.035, 14), r.colour, 0, 0.96, -0.64, -0.2], [ring(0.115, 0.038, 14), r.colour, 0, 0.77, -0.66, -0.1], [drum(0.4, 0.5, 0.16), '#ffcf1a', 0, 0.08, 0], ...eyes(0.88, 0.55, 0.2, 0.15)];
+import { ball, drum, ring } from './build-from-parts.js'; import { faceAt } from './face.js';
+export const eightBallFigure = (r) => [[ball(0.64, 22, 16), r.colour, 0, 0.72, 0], [drum(0.34, 0.34, 0.04, 20), r.trim, 0, 0.86, -0.61, Math.PI / 2 - 0.2], [ring(0.09, 0.035, 14), r.colour, 0, 0.96, -0.64, -0.2], [ring(0.115, 0.038, 14), r.colour, 0, 0.77, -0.66, -0.1], [drum(0.4, 0.5, 0.16), '#ffcf1a', 0, 0.08, 0], ...faceAt(0.88, 0.55, 0.2, 0.15)];

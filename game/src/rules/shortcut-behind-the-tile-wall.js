@@ -5,7 +5,7 @@ import { tellEveryone } from '../race/tell-everyone.js';
 export function breakTheTileWall(race, kart, cut) {
   if (cut.away > 0) return true;
   cut.away = 9;
-  const boosted = kart.boost > 0 || kart.king > 0;
+  const boosted = race.house.openGates || kart.boost > 0 || kart.king > 0;
   if (!boosted) kart.speed *= 0.5;
   tellEveryone(race, 'wall', kart, { boosted, cut });
   return true;

@@ -10,6 +10,7 @@ export function wantedSpeed(kart, input) {
   let want = TOP_SPEED * kart.racer.top * kart.pace;
   if (kart.verge && kart.boost <= 0 && kart.king <= 0 && kart.rattle <= 0) want *= 0.6;
   if (kart.boost > 0) want *= BOOST_SPEED; else if (kart.tow > 0.15) want *= 1.05;
+  if (kart.place === 1) want *= kart.house.leaderPace;
   if (kart.king > 0) want *= 1.14;
   if (kart.rattle > 0) want *= 1.09;
   if (kart.sand > 0) want *= SAND.speed;
@@ -26,7 +27,7 @@ export function steerAndRoll(kart, input, dt) {
   const rate = want < kart.speed ? (input.brake ? 2.6 : kart.boost > 0 ? 1 : 1.5) : kart.boost > 0 ? 4.2 : 0.95;
   kart.speed += clamp((want - kart.speed) * rate, input.brake ? -30 : -24, kart.boost > 0 ? 46 : 15) * dt;
   if (kart.wheelspin > 0) kart.wheelspin -= dt;
-  const bite = clamp(Math.abs(kart.speed) / 9, 0, 1) * kart.racer.grip, quick = clamp(kart.speed / TOP_SPEED, 0, 1.4);
+  const bite = clamp(Math.abs(kart.speed) / 9, 0, 1) * kart.racer.grip * kart.house.grip, quick = clamp(kart.speed / TOP_SPEED, 0, 1.4);
   const inward = kart.steer * kart.drift;
   const turn = kart.drift ? kart.drift * (0.82 + 0.74 * inward) : kart.steer * (1.42 - 0.38 * quick);
   kart.course -= turn * bite * dt * (kart.speed < 0 ? -1 : 1);       // a right-hand turn is a falling angle

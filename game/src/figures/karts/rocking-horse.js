@@ -1,0 +1,3 @@
+// Sir Canter: a rocking horse with the rockers left on, and a gold tail.
+import { block, deck, egg, pair } from './bench.js';
+export const rockingHorse = ({ colour, trim }) => [deck(1.2, 2.5, 0.5, colour, 0.5, -1.2), egg(colour, 0, 0.72, 1.25, 0.5, 0.42, 0.62), deck(1.0, 0.8, 0.12, '#e8322e', 0.8, -0.5, 0, 0.1), block(1.0, 0.66, 0.24, colour, 0, 0.66, -0.98, 0.3), ...[0, 1, 2, 3].map((i) => egg(trim, 0, 1.36 - i * 0.05, -1.12 - i * 0.24, 0.2 - i * 0.02, 0.2 - i * 0.02, 0.24)), ...pair((s) => [deck(0.2, 3.3, 0.14, trim, 0.24, -1.6, s * 0.7, 0.09), egg(trim, s * 0.7, 0.42, 1.76, 0.12, 0.26, 0.18), egg(trim, s * 0.7, 0.42, -1.62, 0.12, 0.26, 0.18)])];

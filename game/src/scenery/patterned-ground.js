@@ -1,7 +1,7 @@
 // Lays the board: a rolling plane printed with the world's pattern.
 import * as THREE from '../../vendor/three.module.min.js';
 import { heightAt } from '../worlds/rolling-ground.js';
-import { toon } from '../view/toon-paint.js';
+import { matte } from '../look/lacquer-paint.js';
 
 const prints = {
   checks(c, n) { c.fillRect(0, 0, n / 2, n / 2); c.fillRect(n / 2, n / 2, n / 2, n / 2); return 34; },
@@ -33,6 +33,6 @@ export function patternedGround(world, reach) {
   const p = plane.attributes.position, uv = plane.attributes.uv;
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, heightAt(x, z)); uv.setXY(i, x / metres, z / metres); }
   plane.computeVertexNormals();
-  const ground = new THREE.Mesh(plane, toon({ map: print })); ground.receiveShadow = true;
+  const ground = new THREE.Mesh(plane, matte({ map: print })); ground.receiveShadow = true;
   return ground;
 }

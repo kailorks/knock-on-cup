@@ -1,6 +1,8 @@
 // One sixtieth of a second of racing, in order.
 import { clipApexTiles, standApexTilesUp } from '../rules/clip-the-apex-tile.js';
 import { letTheRunsFall } from '../rules/the-run-falls-ahead.js';
+import { runOverThePips } from '../rules/pips-on-the-racing-line.js';
+import { lastPlacePicksTheRule } from '../house-rules/last-place-picks-the-rule.js';
 import { rideOverFallenSlabs } from '../rules/the-last-slab-lands.js';
 import { rideTheFallenTiles } from '../rules/ride-the-fallen-tiles.js';
 import { holdOrReleaseDrift } from '../rules/drift-fills-pips.js';
@@ -37,6 +39,7 @@ export function stepTheRace(race, player = null, dt = TICK) {
     steerAndRoll(kart, input, dt);
     flyWithTheTiddlywink(race, kart, input, dt);
     keepOnTheRoad(race, kart);
+    runOverThePips(race, kart);
     clipApexTiles(race, kart);
     rideTheFallenTiles(race, kart, dt);
     rideOverFallenSlabs(race, kart);
@@ -53,4 +56,5 @@ export function stepTheRace(race, player = null, dt = TICK) {
   driveThroughBoxes(race, dt); moveTheThings(race, dt);
   for (const cut of race.shortcuts) run(cut, 'away', dt);
   workOutThePlaces(race);
+  lastPlacePicksTheRule(race, player, dt);
 }

@@ -11,7 +11,8 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
 const chromes = [process.env.CHROME, 'C:/Program Files/Google/Chrome/Application/chrome.exe', '/usr/bin/google-chrome', '/usr/bin/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'];
 export const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
-export async function openChrome({ width = 1280, height = 800 } = {}) {
+/** Chrome is shut down after `most` seconds whatever happens, so a page that runs away cannot take the computer with it. */
+export async function openChrome({ width = 1280, height = 800, most = 100 } = {}) {
   const problems = [];
   const server = createServer((req, res) => {
     const name = decodeURIComponent(new URL(req.url, 'http://x').pathname), file = join(root, name === '/' ? 'index.html' : name);
@@ -20,7 +21,8 @@ export async function openChrome({ width = 1280, height = 800 } = {}) {
   });
   await new Promise((done) => server.listen(0, '127.0.0.1', done));
   const profile = mkdtempSync(join(tmpdir(), 'knockon-')), port = 9300 + Math.floor(Math.random() * 600);
-  const chrome = spawn(chromes.find((p) => p && existsSync(p)), ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, `--window-size=${width},${height}`, '--use-angle=d3d11', '--ignore-gpu-blocklist', '--mute-audio', '--no-first-run', '--hide-scrollbars', '--force-device-scale-factor=1', '--autoplay-policy=no-user-gesture-required', 'about:blank'], { stdio: 'ignore' });
+  const chrome = spawn(chromes.find((p) => p && existsSync(p)), ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, `--window-size=${width},${height}`, '--use-angle=d3d11', '--ignore-gpu-blocklist', '--mute-audio', '--js-flags=--max-old-space-size=700', '--disable-extensions', '--no-first-run', '--hide-scrollbars', '--force-device-scale-factor=1', '--autoplay-policy=no-user-gesture-required', 'about:blank'], { stdio: 'ignore' });
+  const stop = () => { try { chrome.kill(); } catch { /* already gone */ } }, watchdog = setTimeout(() => { console.error('Chrome ran too long and was stopped'); stop(); process.exit(1); }, most * 1000); process.on('exit', stop);
   let address;
   for (let i = 0; i < 150 && !address; i++) { await sleep(100); address = await fetch(`http://127.0.0.1:${port}/json/list`).then((r) => r.json()).then((l) => l.find((t) => t.type === 'page')?.webSocketDebuggerUrl).catch(() => null); }
   if (!address) throw new Error('Chrome did not start');
@@ -45,6 +47,6 @@ export async function openChrome({ width = 1280, height = 800 } = {}) {
     keyDown: (code, key = code.replace(/^Key|^Digit/, '').toLowerCase()) => send('Input.dispatchKeyEvent', { type: 'rawKeyDown', code, key }),
     keyUp: (code, key = code.replace(/^Key|^Digit/, '').toLowerCase()) => send('Input.dispatchKeyEvent', { type: 'keyUp', code, key }),
     async click(x, y) { for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x, y, button: type === 'mouseMoved' ? 'none' : 'left', clickCount: 1 }); },
-    async close() { socket.close(); chrome.kill(); server.close(); await sleep(250); try { rmSync(profile, { recursive: true, force: true }); } catch { /* Chrome lets go late */ } },
+    async close() { clearTimeout(watchdog); socket.close(); chrome.kill(); server.close(); await sleep(250); try { rmSync(profile, { recursive: true, force: true }); } catch { /* Chrome lets go late */ } },
   };
 }

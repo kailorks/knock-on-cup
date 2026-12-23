@@ -4,6 +4,8 @@ import { whereOnTheLine } from '../tracks/where-on-the-line.js';
 import { twelveRacers } from '../racers/twelve-racers.js';
 import { seededDice } from '../kit/seeded-dice.js';
 import { LIGHTS_SECONDS } from '../rules/start-lights-launch.js';
+import { layThePips } from '../rules/pips-on-the-racing-line.js';
+import { freshHouse } from '../house-rules/last-place-picks-the-rule.js';
 import { lineUpOnTheGrid } from './line-up-on-the-grid.js';
 
 export const PACES = { gentle: { pace: 0.915, boldness: 0.5 }, keen: { pace: 0.975, boldness: 1 }, fierce: { pace: 1.0, boldness: 1.5 } };
@@ -20,12 +22,14 @@ export function setUpARace(track, { player = 'pawn', pace = 'keen', seed = 1, la
   const cuts = track.shortcuts.map((c, i) => ({ ...c, kind: i === 0 ? 'wall' : 'bridge', gateAt: gateOf(track, c), away: 0 }));
   const runApexes = new Set(track.runs.map((r) => r.corner?.number));
   const race = {
-    track, seed, laps, boldness: mode.boldness, clock: -LIGHTS_SECONDS, news: [], order: [], home: [], things: [],
+    track, seed, laps, boldness: mode.boldness, clock: -LIGHTS_SECONDS, news: [], order: [], home: [], things: [], dice, openEnd: 1 + (seed % 6),
+    house: freshHouse(), rule: null, dealt: null, ruleLap: 1, usedRules: [], linePips: layThePips(track),
     karts: lineUpOnTheGrid(track, field, player, seed, mode.pace), shortcuts: cuts,
     runs: track.runs.map((r) => ({ ...r, state: 'up', t: 0, tippedFrom: 0, by: null, landsAt: 0 })),
     boxes: alone ? [] : track.boxes.map((b, i) => ({ ...b, lane: i % 4, away: 0 })),
     apexTiles: track.corners.filter((c) => !runApexes.has(c.number)).map((corner) => ({ s: corner.apex, side: corner.way, corner, away: 0 })),
   };
+  for (const kart of race.karts) kart.house = race.house;
   race.player = race.karts.find((k) => k.isPlayer);
   race.player.mind.eager = true; // when nobody is at the wheel, the player's kart never passes up a good tile
   race.order = [...race.karts];

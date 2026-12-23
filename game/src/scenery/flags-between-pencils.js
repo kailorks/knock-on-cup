@@ -4,7 +4,7 @@ import { HALF_ROAD, VERGE } from '../tracks/road-measures.js';
 import { besideTheLine } from '../tracks/measure-the-line.js';
 import { heightAt } from '../worlds/rolling-ground.js';
 import { cone, drum, weld } from '../figures/build-from-parts.js';
-import { inkedCrowd } from '../view/toon-paint.js';
+import { solidCrowd } from '../look/lacquer-paint.js';
 
 const APART = 118, TALL = 11.5, FLAGS = 17, OUT = HALF_ROAD + VERGE + 1.7;
 const pencil = weld([[drum(0.42, 0.42, TALL, 6), '#ffffff', 0, TALL / 2, 0], [cone(0.44, 1.3, 6), '#f4d3a0', 0, TALL + 0.65, 0], [cone(0.17, 0.5, 6), '#1d2033', 0, TALL + 1.12, 0], [drum(0.47, 0.47, 0.5, 6), '#c9ced9', 0, 0.9, 0]]);
@@ -16,7 +16,7 @@ export function flagsBetweenPencils(track, world, isClear) {
     if (isClear(a.x, a.z, 0.5) && isClear(b.x, b.z, 0.5)) strings.push([a, b]);
   }
   if (!strings.length) return group;
-  const poles = inkedCrowd(pencil, strings.length * 2, 0.06), m = new THREE.Object3D(), colours = [world.banner, ...world.crowd].map((c) => new THREE.Color(c));
+  const poles = solidCrowd(pencil, strings.length * 2, 0.06), m = new THREE.Object3D(), colours = [world.banner, ...world.crowd].map((c) => new THREE.Color(c));
   const at = [], paint = [], cord = [], flag = (x, y, z, dx, dz, c) => { at.push(x - dx, y, z - dz, x + dx, y, z + dz, x, y - 1.5, z); for (let k = 0; k < 3; k++) paint.push(c.r, c.g, c.b); };
   strings.forEach(([a, b], i) => {
     const ends = [a, b].map((p) => ({ x: p.x, z: p.z, y: heightAt(p.x, p.z) + TALL - 0.6 }));

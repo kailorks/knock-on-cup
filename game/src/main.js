@@ -1,6 +1,8 @@
 // Knock-On Cup. Clip the tile at the apex: the run falls ahead of you, and its last slab lands on the leaders.
 import { clipApexTiles } from './rules/clip-the-apex-tile.js';
+import './house-rules/last-place-picks-the-rule.js';
 import { stepTheRace } from './race/step-the-race.js';
+import { openTheStage } from './look/stage.js';
 import { setUpARace } from './race/set-up-a-race.js';
 import { playARace } from './race/play-a-race.js';
 import { scoreTheRound, startACup } from './race/eight-cups.js';
@@ -8,8 +10,7 @@ import { layOutACircuit } from './tracks/lay-out-a-circuit.js';
 import { circuitCalled } from './tracks/twenty-four-circuits.js';
 import { layoutKey } from './tracks/layout-facts.js';
 import { keysAndMouse } from './drive/keys-and-mouse.js';
-import { openTheStage } from './view/stage.js';
-import { ghostKart } from './view/ghost-kart.js';
+import { ghostKart } from './look/ghost-kart.js';
 import { scoreboard } from './hud/scoreboard.js';
 import { labelsOverKarts } from './hud/labels-over-karts.js';
 import { theCupboard, medalFor } from './menus/the-cupboard.js';
@@ -71,10 +72,10 @@ $('cupboard').addEventListener('click', (e) => { const after = e.target.closest(
 
 function frame(time) {
   requestAnimationFrame(frame);
-  const dt = Math.min(0.05, (time - last) / 1000); last = time; const { race } = now; if (!race) return;
+  const dt = Math.min(0.05, (time - last) / 1000); const took = (time - last) / 1000; last = time; const { race } = now; if (!race) return; stage.smooth.note(took);
   const still = now.paused, input = hands.read();
   if (!still) now.play.forward(dt, now.mode === 'race' ? input : null, () => { if (now.mode === 'race') { rememberTheRace(); now.ghost?.note(race.player, race.clock); } });
-  stage.draw(time / 1000, still ? 0 : dt, { behind: now.mode === 'race' && input.behind, home: now.mode !== 'menu' && race.player.finished, circle: now.mode !== 'race', watch: now.mode === 'menu' ? race.order[2] ?? race.player : race.player });
+  stage.draw(time / 1000, still ? 0 : dt, { behind: now.mode === 'race' && input.behind, home: now.mode !== 'menu' && race.player.finished, circle: now.mode !== 'race', found: Boolean(won().found[now.key]), watch: now.mode === 'menu' ? race.order[2] ?? race.player : race.player });
   if (now.mode !== 'menu') { board.draw(race, { found: won().found[now.key], ghost: now.ghost }); board.calls.tick(dt); }
   over.draw(race, stage.chase.camera, time / 1000, now.mode !== 'race' || race.player.finished);
   if (now.ghostModel) now.ghostModel.put(now.ghost.at(race.clock - race.player.lapFrom));
@@ -89,7 +90,7 @@ async function open() {
   await Promise.all(['700 20px "Passion One"', '900 20px "Passion One"', '600 20px "Barlow Condensed"', '700 20px "Barlow Condensed"'].map((f) => document.fonts.load(f)));
   if (shot && shot.name !== 'cupboard') {
     const race = setTheTable({ player: shot.player ?? 'pawn', pace: shot.pace ?? 'keen', seed: shot.seed ?? 1 }, circuitCalled(shot.circuit), Boolean(shot.back)); board.show(true);
-    const view = { home: shot.at === 'finish', stage: shot.stage ?? { swing: shot.swing, back: shot.away, high: shot.high, side: shot.aside, far: shot.far, lookHigh: shot.look, wide: shot.wide } };
+    const view = { found: true, home: shot.at === 'finish', stage: shot.stage ?? { swing: shot.swing, back: shot.away, high: shot.high, side: shot.aside, far: shot.far, lookHigh: shot.look, wide: shot.wide } };
     for (const k in view.stage) if (view.stage[k] === undefined) delete view.stage[k];
     const draw = (t, dt) => { stage.draw(t, dt, view); board.draw(race, { found: true }); board.calls.tick(dt); };
     takeAPhotograph(shot, race, draw); stage.draw(race.clock, 0, view); board.draw(race, { found: true }); over.draw(race, stage.chase.camera, race.clock, shot.at === 'finish');

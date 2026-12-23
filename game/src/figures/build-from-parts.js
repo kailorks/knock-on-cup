@@ -2,6 +2,7 @@
 import * as THREE from '../../vendor/three.module.min.js';
 
 const spot = new THREE.Object3D(), tint = new THREE.Color();
+const METAL = new Set(['#c9d2e3', '#d8b04a', '#e9c46a', '#b8c0cf']), RUBBER = new Set(['#23263a', '#1b1d2a', '#191a24']);
 export const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
 export const ball = (r, across = 14, down = 10) => new THREE.SphereGeometry(r, across, down);
 export const drum = (top, bottom, h, sides = 16) => new THREE.CylinderGeometry(top, bottom, h, sides);
@@ -17,18 +18,18 @@ export function star(out, inn, deep) {
 }
 
 /** A rounded slab: the shape of a domino, standing on its short edge at nought. */
-export function tileShape(w, h, d, r = Math.min(w, h) * 0.12) {
+export function tileShape(w, h, d, r = Math.min(w, h) * 0.12, fine = 2) {
   const s = new THREE.Shape(), x = w / 2, b = Math.min(d * 0.16, r * 0.8);
   const X = x - b, y0 = b, y1 = h - b, q = Math.max(0.001, r - b);
   s.moveTo(-X + q, y0); s.lineTo(X - q, y0); s.quadraticCurveTo(X, y0, X, y0 + q); s.lineTo(X, y1 - q); s.quadraticCurveTo(X, y1, X - q, y1); s.lineTo(-X + q, y1); s.quadraticCurveTo(-X, y1, -X, y1 - q); s.lineTo(-X, y0 + q); s.quadraticCurveTo(-X, y0, -X + q, y0);
-  const g = new THREE.ExtrudeGeometry(s, { depth: d - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 2, curveSegments: 4 });
+  const g = new THREE.ExtrudeGeometry(s, { depth: d - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: fine, curveSegments: fine * 2 });
   g.translate(0, 0, -(d - 2 * b) / 2);
   return g;
 }
 
 /** Each part: [shape, colour, x, y, z, turnX, turnY, turnZ, scale]. */
 export function weld(parts) {
-  const at = [], normal = [], colour = [];
+  const at = [], normal = [], colour = [], finish = [];
   for (const [shape, paint, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, scale = 1] of parts) {
     const g = shape.index ? shape.toNonIndexed() : shape.clone();
     spot.position.set(x, y, z); spot.rotation.set(rx, ry, rz); if (Array.isArray(scale)) spot.scale.set(...scale); else spot.scale.setScalar(scale);
@@ -36,12 +37,13 @@ export function weld(parts) {
     tint.set(paint);
     const p = g.attributes.position.array, n = g.attributes.normal.array;
     for (let i = 0; i < p.length; i++) { at.push(p[i]); normal.push(n[i]); }
-    for (let i = 0; i < p.length / 3; i++) colour.push(tint.r, tint.g, tint.b);
+    const how = METAL.has(paint) ? 1 : RUBBER.has(paint) ? 2 : 0;
+    for (let i = 0; i < p.length / 3; i++) { colour.push(tint.r, tint.g, tint.b); finish.push(how); }
   }
   const solid = new THREE.BufferGeometry();
   solid.setAttribute('position', new THREE.Float32BufferAttribute(at, 3));
   solid.setAttribute('normal', new THREE.Float32BufferAttribute(normal, 3));
-  solid.setAttribute('color', new THREE.Float32BufferAttribute(colour, 3));
+  solid.setAttribute('color', new THREE.Float32BufferAttribute(colour, 3)); solid.setAttribute('finish', new THREE.Float32BufferAttribute(finish, 1));
   return solid;
 }
 

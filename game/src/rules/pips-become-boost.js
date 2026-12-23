@@ -6,7 +6,7 @@ export const BOOST_SPEED = 1.3;
 
 export function giveBoost(race, kart, seconds, why) {
   if (seconds <= 0 || kart.spin > 0) return;
-  kart.boost = Math.min(3.2, Math.max(kart.boost, 0) + seconds);
+  kart.boost = Math.min(3.6, Math.max(kart.boost, 0) + seconds * race.house.boostLasts);
   kart.boostFull = kart.boost; kart.boostWhy = why;
   tellEveryone(race, 'boost', kart, { why, seconds });
 }

@@ -17,7 +17,7 @@ function standOne(line, name, from, land, side, corner, opens) {
   const long = wrap(land - from, line.length) - SLAB_LONG / 2 - 1, count = Math.max(8, Math.round(long / TILE_GAP)), tiles = [];
   for (let i = 0; i < count; i++) {
     const t = i / (count - 1);
-    tiles.push({ s: wrap(from + (long * i) / count, line.length), side: side * (HALF_ROAD + 0.75 + 0.9 * t * t), tall: 1.5 + 5.2 * Math.pow(t, 1.7), wide: 0.95 + 1.9 * Math.pow(t, 1.7) });
+    const wide = 1.05 + 2.35 * Math.pow(t, 1.4); tiles.push({ s: wrap(from + (long * i) / count, line.length), side: side * (HALF_ROAD + 0.95 + wide / 2), tall: wide * 2.1, wide });
   }
   return { name, from: wrap(from, line.length), land: wrap(land, line.length), side, long, reach: Math.max(6, Math.round(reachOf(long))), corner, opens, tiles };
 }

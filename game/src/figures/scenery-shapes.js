@@ -11,7 +11,7 @@ const cardHouse = (c) => weld([-1, 1].flatMap((s) => [[tileShape(4.6, 6.6, 0.2, 
 const glass = (c, t) => weld([[ball(2.3, 20, 14), c, 0, 2.1, 0], [ring(2.12, 0.34, 26), t, 0, 2.1, 0, 0.7, 0.5], [ring(2.12, 0.2, 26), '#ffffff', 0, 2.1, 0, 1.2, -0.6]]);
 const piece = (c) => weld([[box(4.4, 4.4, 0.8), c, 0, 2.6, 0], [drum(0.95, 0.95, 0.8, 16), c, 0, 5.3, 0, Math.PI / 2], [drum(0.95, 0.95, 0.8, 16), c, 2.7, 2.6, 0, Math.PI / 2], [box(4.5, 0.25, 0.86), '#ffffff', 0, 0.55, 0]]);
 const counters = (a, b, n) => weld(Array.from({ length: n }, (_, i) => [lathe([[0, 0], [1.7, 0], [1.85, 0.2], [1.85, 0.7], [1.7, 0.9], [0, 0.9]], 22), i % 2 ? b : a, (i % 3 - 1) * 0.14, i * 0.92, ((i * 2) % 3 - 1) * 0.12]));
-const dieBlock = (c, t) => { const g = weld(dieFigure({ colour: c, trim: t }).slice(0, -4).filter((p, i) => i !== 1)); g.scale(3.2, 3.2, 3.2); return g; };
+const dieBlock = (c, t) => { const g = weld(dieFigure({ colour: c, trim: t }).filter((p, i) => !p.face && i !== 1)); g.scale(3.2, 3.2, 3.2); return g; };
 const cueBall = (c, s) => weld([[ball(2, 22, 16), c, 0, 1.95, 0], ...(s ? [[ring(1.86, 0.42, 26), '#ffffff', 0, 1.95, 0, 0.3, 0.4]] : [])]);
 const chalk = () => weld([[box(2.2, 2.2, 2.2), '#2f7bff', 0, 1.1, 0], [drum(0.75, 0.75, 0.1), '#9cc7ff', 0, 2.22, 0]]);
 const skittle = (c) => weld([[lathe([[0, 0], [1.0, 0], [1.5, 1.4], [1.42, 2.5], [0.72, 3.9], [0.64, 4.3], [0.95, 5.0], [0.85, 5.8], [0.4, 6.1], [0, 6.2]]), '#fff8ec'], [lathe([[0.86, 3.6], [0.92, 3.7], [0.76, 4.0]]), c], [lathe([[0.72, 4.2], [0.78, 4.3], [0.8, 4.55]]), c]]);

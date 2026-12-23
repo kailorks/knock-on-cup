@@ -5,8 +5,7 @@ import { besideTheLine } from '../tracks/measure-the-line.js';
 import { heightAt } from '../worlds/rolling-ground.js';
 import { seededDice } from '../kit/seeded-dice.js';
 import { sceneryShapes } from '../figures/scenery-shapes.js';
-import { inkHull } from '../figures/build-from-parts.js';
-import { inkedCrowd } from '../view/toon-paint.js';
+import { solidCrowd } from '../look/lacquer-paint.js';
 
 const MORE = 2.5, BIGGER = 1.3, PARTS = 6;
 export function scatterBigPieces(track, world, isClear, stands) {
@@ -21,10 +20,9 @@ export function scatterBigPieces(track, world, isClear, stands) {
       if (!free(p.x, p.z, room)) continue;
       taken.push({ x: p.x, z: p.z, room }); spots.push({ ...p, s, scale, turn: p.course + Math.PI + dice.between(-0.7, 0.7) });
     }
-    const hull = inkHull(shape, 0.09);
     for (let part = 0; part < PARTS; part++) { // one stretch of the lap at a time, so what is behind you is never drawn
       const here = spots.filter((p) => Math.min(PARTS - 1, Math.floor((p.s / track.length) * PARTS)) === part); if (!here.length) continue;
-      const crowd = inkedCrowd(shape, here.length, 0.09, undefined, { inOnePlace: true, hull });
+      const crowd = solidCrowd(shape, here.length, 0.09, undefined, { inOnePlace: true });
       here.forEach((p, i) => { m.position.set(p.x, heightAt(p.x, p.z) - 0.1, p.z); m.rotation.set(0, p.turn, 0); m.scale.setScalar(p.scale); m.updateMatrix(); crowd.put(i, m.matrix); });
       crowd.done(); group.add(crowd.group);
     }

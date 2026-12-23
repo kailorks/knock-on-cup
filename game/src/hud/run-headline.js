@@ -7,7 +7,7 @@ import { sayThePlace } from './say-the-place.js';
 
 export function runHeadline(race) {
   const me = race.player, L = race.track.length;
-  if (race.clock < 0) return { mood: 'calm', big: lightsLit(race) >= 5 ? 'FIVE LIT. GREEN IS NEXT' : `${lightsLit(race)} OF 5 LIT`, small: 'Press the throttle just before green for a perfect launch' };
+  if (race.clock < 0) return { mood: 'calm', big: lightsLit(race) >= 5 ? 'FIVE LIT. GREEN IS NEXT' : `${lightsLit(race)} OF 5 LIT`, small: 'Throttle just before green: perfect launch' };
   if (me.finished) return { mood: 'good', big: me.place === 1 ? 'YOU CROSSED IT FIRST' : `HOME IN ${sayThePlace(me.place)}`, small: `Runs tipped: ${me.count.tips}. Karts flattened: ${me.count.slabs}` };
   let falling = null;
   for (const run of race.runs) if (run.state === 'falling' && (run.by === me || (loopGap(me.s, run.land, L) > -4 && loopGap(me.s, run.land, L) < 90))) if (!falling || run.by === me) falling = run;
@@ -19,13 +19,13 @@ export function runHeadline(race) {
   }
   let next = null, near = 130;
   for (const run of race.runs) { const to = loopGap(me.s, run.from, L); if (run.state === 'up' && to > 0 && to < near) { near = to; next = run; } }
-  if (me.place === 1 && race.karts.length > 1) return { mood: 'calm', big: 'YOU LEAD. GOLD TILES LOCKED', small: 'Only a chaser can tip a run. Watch the verge behind you' };
+  if (me.place === 1 && race.karts.length > 1) return { mood: 'calm', big: 'YOU LEAD. GOLD TILES LOCKED', small: 'Only a chaser can tip a run' };
   if (next) {
     const under = whoWillBeUnder(race, next, near / Math.max(12, me.speed) + wholeFall(next, 0)), which = next.side > 0 ? 'RIGHT' : 'LEFT';
     if (next.opens) return { mood: 'good', big: `CLIP THE GOLD TILE, ${which}, ${near.toFixed(0)} M`, small: 'This run drops a bridge into a shortcut' };
-    return under && under !== me ? { mood: 'hot', big: `CLIP IT: LANDS ON ${under.racer.short}`, small: `Gold tile, ${which.toLowerCase()}, ${near.toFixed(0)} m. This run reaches ${next.reach} m ahead, to ${sayThePlace(under.place)}` } : { mood: 'calm', big: `GOLD TILE, ${which}, ${near.toFixed(0)} M`, small: `Reaches ${next.reach} m ahead. Nobody there yet` };
+    return under && under !== me ? { mood: 'hot', big: `CLIP IT: LANDS ON ${under.racer.short}`, small: `Gold tile, ${which.toLowerCase()}, ${near.toFixed(0)} m. ${under.racer.name} is ${sayThePlace(under.place)}` } : { mood: 'calm', big: `GOLD TILE, ${which}, ${near.toFixed(0)} M`, small: `Reaches ${next.reach} m ahead. Nobody there yet` };
   }
   let corner = null; near = 400;
   for (const c of race.track.corners) { const to = loopGap(me.s, c.apex, L); if (to > 0 && to < near) { near = to; corner = c; } }
-  return { mood: 'calm', big: corner ? corner.name.toUpperCase() : 'FLAT OUT', small: corner ? `${corner.way > 0 ? 'Right' : 'Left'} in ${near.toFixed(0)} m. Clip the green tile at the apex for a boost` : '' };
+  return { mood: 'calm', big: corner ? corner.name.toUpperCase() : 'FLAT OUT', small: corner ? `${corner.way > 0 ? 'Right' : 'Left'} in ${near.toFixed(0)} m. Stay on the pips` : '' };
 }

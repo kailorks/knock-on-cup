@@ -15,11 +15,11 @@ export function holdOrReleaseDrift(race, kart, input, dt) {
   if (input.drift) {
     const before = Math.floor(kart.pips);
     kart.driftFor += dt;
-    kart.pips = Math.min(MOST_PIPS, kart.pips + dt * (1.55 + 0.95 * Math.max(0, input.steer * kart.drift)));
+    kart.pips = Math.min(MOST_PIPS, kart.pips + dt * race.house.pipRate * (1.55 + 0.95 * Math.max(0, input.steer * kart.drift)));
     if (Math.floor(kart.pips) > before) tellEveryone(race, 'pip', kart, { pips: Math.floor(kart.pips) });
     return;
   }
   const pips = Math.floor(kart.pips);
   kart.drift = 0; kart.pips = 0;
-  if (pips > 0) { kart.count.drifts++; giveBoost(race, kart, pips * SECONDS_A_PIP, `${pips} PIP DRIFT`); }
+  if (pips > 0) { kart.count.drifts++; kart.won.drift += pips * SECONDS_A_PIP; giveBoost(race, kart, pips * SECONDS_A_PIP, `${pips} PIP DRIFT`); }
 }

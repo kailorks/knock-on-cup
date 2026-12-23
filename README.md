@@ -10,7 +10,7 @@ A kart racer in a games cupboard. Twelve board-game pieces race round eight worl
 
 The leader cannot tip a run. Only a chaser can. There is no rubber band, because the comeback is a corner taken well.
 
-![You tipped the run from fifth. The slab is 0.3 seconds from the leader](screenshots/1-the-slab-lands-on-the-leader.jpg)
+![You tipped the run from second. The slab is 0.3 seconds from the leader, who has turned round to look](screenshots/1-the-slab-lands-on-the-leader.jpg)
 
 ## Play
 
@@ -26,6 +26,7 @@ node serve.ts      # then open http://localhost:8080 in desktop Chrome
 | Space or Shift, held | right button | drift |
 | E or Enter | wheel | use the item |
 | Q | | look back |
+| 1, 2 | | pick the house rule, when you are last |
 | P, R, M | | pause, restart, sound |
 
 ## What is in it
@@ -34,6 +35,10 @@ node serve.ts      # then open http://localhost:8080 in desktop Chrome
 - 96 shortcuts. One on each layout is hidden behind a wall of standing tiles, and costs you half your speed unless you arrive with a boost. The other crosses a ditch, and is open only while a run's slab is down as its bridge.
 - 12 racers with their own top speed, grip and weight.
 - 8 items: marble, spinning top, loaded dice, jacks, tile wall, crown, tiddlywink and sand timer. The further back you are, the better the draw.
+- Every item comes on a domino with a number at each end. The last tile played leaves an open end on the table. If yours matches it, the item counts double: three marbles, two tops, a double wall.
+- 8 house rules. Each time the leader starts a lap, whoever is last picks one of two cards, and it holds for everyone: slick felt, open gates, wild tiles, a heavy crown.
+- The racing line is printed on the road as ivory pips. Run over six in ten of a corner's pips and it pays a boost on the way out, up to 0.55 seconds. The rivals drive it too.
+- The last slab teeters for up to 0.6 seconds, and goes over when somebody is about to pass under it. The driver under it turns round to look.
 - A drift fills pips on a domino, up to six. Each pip is 0.27 seconds of boost.
 - One hit is one spin. After it nothing can touch you for two seconds.
 - Before each start the camera looks the whole grid in the face. Pawns bank up at the corners and hop as the pack comes through.
@@ -46,12 +51,15 @@ node serve.ts      # then open http://localhost:8080 in desktop Chrome
 | Folder | Holds |
 | --- | --- |
 | `rules/` | what makes it this game: apex tiles, falling runs, slabs, drift pips, one spin, slipstream, laps |
+| `house-rules/` | the eight cards last place chooses from, one file each |
 | `items/` | one file for each of the eight items |
 | `tracks/` | the circuits as drawn points, and what turns them into roads, racing lines, corners, runs and shortcuts |
 | `rivals/` | how the other eleven steer, choose a lane, throw and find shortcuts, with the same controls as you |
 | `race/` | grid, steps, cups |
 | `worlds/`, `scenery/`, `figures/` | the look: palettes, giant pieces, and the models, all made in code |
-| `view/`, `hud/`, `menus/` | camera, dashboard, cupboard |
+| `feel/` | the chasing camera, lean, spin and squash, sparks, smoke, flames, tyre marks |
+| `look/` | lacquer paint, sun, window light, corner shade, lens and glow |
+| `hud/`, `menus/` | dashboard, cupboard |
 | `sound/` | every noise and the tune, made with Web Audio |
 
 ## Check it

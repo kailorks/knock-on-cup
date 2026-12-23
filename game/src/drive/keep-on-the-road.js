@@ -2,6 +2,7 @@
 import { HALF_ROAD, SHORTCUT_HALF, VERGE } from '../tracks/road-measures.js';
 import { whereOnTheLine } from '../tracks/where-on-the-line.js';
 import { turnBetween, wrap } from '../kit/small-sums.js';
+import { TOP_SPEED } from './steer-and-roll.js';
 import { breakTheTileWall } from '../rules/shortcut-behind-the-tile-wall.js';
 import { bridgeIsDown, turnedBackAtTheDitch } from '../rules/shortcut-over-the-slab-bridge.js';
 import { tellEveryone } from '../race/tell-everyone.js';
@@ -44,6 +45,6 @@ function followTheLane(race, kart, onRoad) {
   if (back < HALF_ROAD + 0.1 || lane.s >= cut.line.length - 1) {
     const real = whereOnTheLine(race.track.line, kart.x, kart.z);
     kart.lane = null; kart.index = real.index; kart.s = real.s; kart.side = real.side;
-    if (nearEnd) { kart.count.shortcuts++; tellEveryone(race, 'shortcut', kart, { cut }); }
+    if (nearEnd) { kart.count.shortcuts++; kart.won.cut += cut.saved / TOP_SPEED; tellEveryone(race, 'shortcut', kart, { cut }); }
   }
 }
