@@ -1,6 +1,6 @@
 // Holds the left button, steers with the pointer, drifts with the right button, pauses and carries on.
 import { openChrome, sleep } from './headless-chrome.mjs';
-const chrome = await openChrome({ width: 960, height: 600 }), me = () => chrome.run('(() => { const { now } = window.knockOn, k = now.race.player; return { clock: +now.race.clock.toFixed(2), speed: +k.speed.toFixed(1), steer: k.steer, drift: k.drift, paused: now.paused, mode: now.mode }; })()');
+const chrome = await openChrome({ width: 960, height: 600, most: 200 }), me = () => chrome.run('(() => { const { now } = window.knockOn, k = now.race.player; return { clock: +now.race.clock.toFixed(2), speed: +k.speed.toFixed(1), steer: k.steer, drift: k.drift, paused: now.paused, mode: now.mode }; })()');
 const mouse = (type, x, button = 0, buttons = 0) => chrome.run(`document.getElementById('picture').dispatchEvent(new MouseEvent('${type}', { bubbles: true, clientX: ${x}, clientY: 300, button: ${button}, buttons: ${buttons} }))`);
 await chrome.go(''); await chrome.until("document.body?.dataset.ready === 'yes'", 40); await sleep(300);
 await chrome.run("document.querySelector('[data-play=time]').click()"); await chrome.until('window.knockOn.now.race.clock > -0.2', 20);

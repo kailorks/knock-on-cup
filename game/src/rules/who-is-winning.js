@@ -6,4 +6,5 @@ export function workOutThePlaces(race) {
   order.forEach((kart, i) => { const place = i + 1; if (kart.place && place < kart.place && race.clock > 2) { kart.count.passes += kart.place - place; tellEveryone(race, 'pass', kart, { place }); } kart.place = place; if (!kart.finished) kart.worst = Math.max(kart.worst, place); });
   race.order = order;
 }
-export const gapBetween = (ahead, behind) => (ahead.finished && behind.finished ? behind.time - ahead.time : Math.max(0, (ahead.covered - behind.covered) / Math.max(18, behind.speed)));
+const RACING_SPEED = 32; // metres a second. One speed for everybody, so the gaps add up even while someone is spinning
+export const gapBetween = (ahead, behind) => (ahead.finished && behind.finished ? behind.time - ahead.time : Math.max(0, (ahead.covered - behind.covered) / RACING_SPEED));

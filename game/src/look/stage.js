@@ -6,6 +6,7 @@ import { layTheTable } from '../scenery/lay-the-table.js';
 import { lightsLit } from '../rules/start-lights-launch.js';
 import { sunAndShade } from './sun-and-shade.js';
 import { sparksAndSmoke } from '../feel/sparks-and-smoke.js';
+import { whoGlancesBack } from '../feel/who-glances-back.js';
 import { flameClock } from '../feel/pipe-flames.js';
 import { whoWillBeUnder } from '../rules/the-last-slab-lands.js';
 import { secondsToLand } from '../rules/the-run-falls-ahead.js';
@@ -40,7 +41,7 @@ export function openTheStage(canvas) {
     draw(time, dt, { behind = false, stage = {}, circle = false, home = false, watch = null, found = false } = {}) {
       const { race, scene, light, puffs, table, karts } = set, kart = watch ?? race.player;
       splashTheNews(race, puffs, chase, kart);
-      flameClock.value = time; karts.draw(time, dt, afraid(race)); puffs.draw(dt);
+      flameClock.value = time; karts.draw(time, dt, afraid(race), whoGlancesBack(race)); puffs.draw(dt);
       table.runs.draw(time, race.player.place === 1 && race.karts.length > 1); table.apex.draw(); table.pips.draw(race.clock); table.signs.draw(found); table.wall.draw(); table.boxes.draw(time, race.things); table.crowd.cheer(time, race.clock < 0 || race.home.length ? 0.55 : 0.2); table.corners.cheer(time, 0.45, kart); table.arch.light(lightsLit(race), race.clock >= 0);
       if (home) chase.home(kart, dt); else if (circle) chase.circle(kart, time); else { chase.follow(kart, dt, behind, stage); if (!behind) facesOnTheGrid(race, chase.camera); }
       karts.stepAside(chase.camera, home || circle ? null : kart);

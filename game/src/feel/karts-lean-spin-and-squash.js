@@ -9,7 +9,7 @@ import { crownModel, safeBubble, sandAbove } from '../look/marks-on-karts.js';
 const PIP_COLOURS = ['#ffffff', '#59d0ff', '#59d0ff', '#ffb020', '#ffb020', '#ff4fd8', '#ff4fd8'];
 export const pipColour = (pips) => PIP_COLOURS[Math.min(6, Math.floor(pips))];
 
-const LOOKS_BACK = 2.65; // the driver under a slab turns round to see it coming
+const OVER_THE_SHOULDER = 2.25, LOOKS_BACK = 2.65; // the driver under a slab turns round to see it coming
 export function kartsOnTheRoad(karts, puffs, marks) {
   const group = new THREE.Group(), models = karts.map((kart) => { const model = racerModel(kart.racer); model.crown = crownModel(); model.safe = safeBubble(); model.sand = sandAbove(); model.whole.add(model.crown, model.safe, model.sand); model.roll = 0; model.wheel = 0; group.add(model.whole); return model; });
   function wake(kart, y) {
@@ -29,13 +29,13 @@ export function kartsOnTheRoad(karts, puffs, marks) {
     group, models,
     /** A rival sitting between the camera and your kart steps out of the picture until it moves on. */
     stepAside(camera, mine) { karts.forEach((kart, i) => { const at = models[i].whole.position; models[i].whole.visible = kart === mine || Math.hypot(at.x - camera.position.x, at.z - camera.position.z) > 7.6; }); },
-    draw(time, dt, afraid) {
+    draw(time, dt, afraid, glancing) {
       karts.forEach((kart, i) => {
         const model = models[i], ground = heightAt(kart.x, kart.z), ahead = heightAt(kart.x + Math.sin(kart.course) * 2, kart.z + Math.cos(kart.course) * 2), hop = kart.hop > 0 ? Math.sin((1 - kart.hop / 0.55) * Math.PI) * 1.5 : 0, y = ground + 0.12 + kart.height + hop;
         model.whole.position.set(kart.x, y, kart.z); model.whole.rotation.set(0, kart.course - kart.slide + spinAngle(kart) * (kart.id % 2 ? 1 : -1), 0);
         model.roll = toward(model.roll, kart.drift ? -kart.drift * 0.1 : -kart.steer * 0.05, 8, dt || 0.016);
         model.tilt.rotation.set(-Math.atan2(ahead - ground, 2) + (kart.fly ? kart.flip * Math.PI * 2 : 0) - (kart.boost > 0 ? 0.05 : 0), 0, model.roll);
-        model.feel(afraid.has(kart)); model.turned = toward(model.turned ?? 0, afraid.has(kart) && !kart.spin && !kart.flat ? LOOKS_BACK : kart.drift ? -kart.drift * 0.55 : -kart.steer * 0.3, afraid.has(kart) ? 13 : 7, dt || 0.016); model.piece.rotation.y = model.turned; // it looks where it is going
+        model.feel(afraid.has(kart)); model.turned = toward(model.turned ?? 0, afraid.has(kart) && !kart.spin && !kart.flat ? LOOKS_BACK : glancing.has(kart) ? OVER_THE_SHOULDER : kart.drift ? -kart.drift * 0.55 : -kart.steer * 0.3, afraid.has(kart) ? 13 : 7, dt || 0.016); model.piece.rotation.y = model.turned; // it looks where it is going
         model.piece.rotation.z = -model.roll * 2.2; model.piece.rotation.x = kart.boost > 0 ? -0.14 : 0.03;
         const squash = kart.flat > 0 ? Math.min(1, (1.6 - kart.flat) < 0.12 ? (1.6 - kart.flat) / 0.12 : kart.flat / 0.5) : 0, bounce = 1 + Math.sin(time * 26 + i) * 0.012;
         model.whole.scale.set(SCALE * (1 + squash * 0.35), SCALE * (1 - squash * 0.72) * bounce, SCALE * (1 + squash * 0.35));

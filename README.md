@@ -40,6 +40,7 @@ node serve.ts      # then open http://localhost:8080 in desktop Chrome
 - The racing line is printed on the road as ivory pips. Run over six in ten of a corner's pips and it pays a boost on the way out, up to 0.55 seconds. The rivals drive it too.
 - The last slab teeters for up to 0.6 seconds, and goes over when somebody is about to pass under it. The driver under it turns round to look.
 - A drift fills pips on a domino, up to six. Each pip is 0.27 seconds of boost.
+- Drivers have faces. A rival with you on its tail glances over its shoulder, and one under a falling slab turns right round to stare at it.
 - One hit is one spin. After it nothing can touch you for two seconds.
 - Before each start the camera looks the whole grid in the face. Pawns bank up at the corners and hop as the pack comes through.
 - A single race, a three-round cup for each world, and a time trial with your ghost and three medals a layout.

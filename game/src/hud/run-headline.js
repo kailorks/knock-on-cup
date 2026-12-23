@@ -3,12 +3,12 @@ import { loopGap } from '../kit/small-sums.js';
 import { secondsToLand, wholeFall } from '../rules/the-run-falls-ahead.js';
 import { whoWillBeUnder } from '../rules/the-last-slab-lands.js';
 import { lightsLit } from '../rules/start-lights-launch.js';
-import { sayThePlace } from './say-the-place.js';
+import { sayThePlace, sayTheTime } from './say-the-place.js';
 
 export function runHeadline(race) {
   const me = race.player, L = race.track.length;
   if (race.clock < 0) return { mood: 'calm', big: lightsLit(race) >= 5 ? 'FIVE LIT. GREEN IS NEXT' : `${lightsLit(race)} OF 5 LIT`, small: 'Throttle just before green: perfect launch' };
-  if (me.finished) return { mood: 'good', big: me.place === 1 ? 'YOU CROSSED IT FIRST' : `HOME IN ${sayThePlace(me.place)}`, small: `Runs tipped: ${me.count.tips}. Karts flattened: ${me.count.slabs}` };
+  if (me.finished) return { mood: 'good', big: me.place === 1 ? 'YOU CROSSED IT FIRST' : `HOME IN ${sayThePlace(me.place)}`, small: `Best lap ${sayTheTime(me.best)}. ${me.count.passes} passes` };
   let falling = null;
   for (const run of race.runs) if (run.state === 'falling' && (run.by === me || (loopGap(me.s, run.land, L) > -4 && loopGap(me.s, run.land, L) < 90))) if (!falling || run.by === me) falling = run;
   if (falling) {

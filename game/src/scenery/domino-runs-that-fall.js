@@ -21,7 +21,7 @@ export function dominoRunsThatFall(track, cuts, runs) {
   const red = hatch('#e8322e');
   const drawn = runs.map((run, k) => {
     const crowd = solidCrowd(dominoTile(...faces[k % 4], { thick: 0.36, light: true }), run.tiles.length, 0.035, undefined, { inOnePlace: true }), spots = run.tiles.map((t) => ({ ...besideTheLine(track.line, t.s, t.side), ...t })); group.add(crowd.group);
-    const slab = solidMesh(run.opens ? dominoTile(6, 6, { thick: 0.14 }) : dominoTile(6, 6, { thick: 0.17, body: '#e3221f', ink: '#fff6e2' }), 0.02), hold = new THREE.Group(); hold.rotation.order = 'YXZ'; hold.add(slab); group.add(hold);
+    const slab = solidMesh(run.opens ? dominoTile(6, 6, { thick: 0.14 }) : dominoTile(6, 6, { thick: 0.17, body: '#e3221f', ink: '#fff6e2', edges: 6 }), 0.02), hold = new THREE.Group(); hold.rotation.order = 'YXZ'; hold.add(slab); group.add(hold);
     let patch = null;
     if (run.opens) {
       const cut = cuts.find((c) => c.kind === 'bridge'), p = besideTheLine(cut.line, cut.gateAt), wide = SHORTCUT_HALF * 2 + 1;
